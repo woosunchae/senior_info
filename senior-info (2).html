@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>어르신 일자리·지원금 | 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-50:#E1F5EE; --teal-100:#9FE1CB; --teal-500:#1D9E75; --teal-700:#0F6E56; --teal-900:#04342C;
+  --amber-50:#FAEEDA; --amber-200:#FAC775; --amber-500:#BA7517; --amber-900:#412402;
+  --blue-50:#E6F1FB; --blue-200:#85B7EB; --blue-500:#378ADD; --blue-800:#0C447C;
+  --coral-50:#FAECE7; --coral-500:#D85A30;
+  --purple-50:#EEEDFE; --purple-500:#7F77DD;
+  --green-50:#EAF3DE; --green-500:#639922; --green-800:#27500A;
+  --gray-50:#F7F6F2; --gray-100:#EDECE6; --gray-200:#D3D1C7;
+  --gray-500:#888780; --gray-700:#444441; --gray-900:#1A1A18;
+  --r-sm:10px; --r-md:16px; --r-lg:24px;
+  --sh-sm:0 2px 10px rgba(0,0,0,0.07); --sh-md:0 6px 24px rgba(0,0,0,0.11);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:18px;}
+body{font-family:'Noto Sans KR',sans-serif;background:#F0EEE7;color:var(--gray-900);line-height:1.7;}
+
+/* ── LANDING ── */
+#landing{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--teal-900);color:white;padding:48px 24px;text-align:center;}
+.land-emoji{font-size:72px;margin-bottom:20px;display:block;}
+.land-h1{font-family:'Noto Serif KR',serif;font-size:clamp(28px,7vw,52px);font-weight:700;line-height:1.25;margin-bottom:16px;}
+.land-h1 em{color:var(--teal-100);font-style:normal;}
+.land-sub{font-size:clamp(16px,3vw,20px);color:rgba(255,255,255,0.68);margin-bottom:48px;max-width:420px;}
+
+/* 지역 선택 영역 */
+.region-box{background:white;border-radius:var(--r-lg);padding:32px 28px;width:100%;max-width:480px;color:var(--gray-900);}
+.region-box h2{font-size:22px;font-weight:900;margin-bottom:6px;text-align:left;}
+.region-box p{font-size:15px;color:var(--gray-500);margin-bottom:20px;text-align:left;}
+.region-select{width:100%;padding:16px 18px;font-size:20px;font-weight:700;font-family:'Noto Sans KR',sans-serif;border:2px solid var(--gray-200);border-radius:var(--r-md);color:var(--gray-900);background:white;appearance:none;cursor:pointer;margin-bottom:16px;}
+.region-select:focus{outline:none;border-color:var(--teal-500);}
+.region-btn{width:100%;padding:18px;font-size:20px;font-weight:900;font-family:'Noto Sans KR',sans-serif;background:var(--teal-700);color:white;border:none;border-radius:var(--r-md);cursor:pointer;transition:background 0.2s;}
+.region-btn:hover{background:var(--teal-900);}
+.region-btn:disabled{background:var(--gray-200);color:var(--gray-500);cursor:not-allowed;}
+
+.land-hotline{margin-top:32px;font-size:17px;color:rgba(255,255,255,0.6);}
+.land-hotline strong{color:var(--teal-100);font-size:20px;}
+
+/* ── APP (after region select) ── */
+#app{display:none;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--teal-900);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.topbar-region{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;}
+.topbar-region span{font-size:15px;color:rgba(255,255,255,0.65);font-weight:400;}
+.topbar-change{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:white;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;padding:8px 16px;border-radius:100px;cursor:pointer;}
+.topbar-change:hover{background:rgba(255,255,255,0.2);}
+
+/* ── NAV TABS ── */
+.nav-wrap{background:white;border-bottom:2px solid var(--gray-100);position:sticky;top:60px;z-index:100;}
+.nav-tabs{display:flex;max-width:900px;margin:0 auto;overflow-x:auto;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{flex:1;min-width:90px;padding:18px 10px;font-size:17px;font-weight:700;color:var(--gray-500);text-align:center;cursor:pointer;border-bottom:4px solid transparent;border-top:none;border-left:none;border-right:none;background:none;white-space:nowrap;font-family:'Noto Sans KR',sans-serif;transition:all 0.2s;}
+.nav-tab.active{color:var(--teal-700);border-bottom-color:var(--teal-700);}
+.nav-tab:hover:not(.active){color:var(--gray-700);background:var(--gray-50);}
+
+/* ── MAIN ── */
+.main{max-width:900px;margin:0 auto;padding:32px 16px 80px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ── NOTICE ── */
+.notice{background:var(--amber-50);border:2px solid var(--amber-200);border-radius:var(--r-md);padding:18px 20px;margin-bottom:24px;font-size:17px;color:var(--amber-900);display:flex;gap:12px;align-items:flex-start;line-height:1.6;}
+.notice-icon{font-size:22px;flex-shrink:0;}
+
+/* ── SECTION HEADER ── */
+.sec-hd{margin-bottom:28px;}
+.sec-hd h2{font-size:26px;font-weight:900;margin-bottom:4px;}
+.sec-hd p{font-size:16px;color:var(--gray-500);}
+
+/* ── JOB CARDS ── */
+.job-grid{display:grid;gap:18px;}
+@media(min-width:640px){.job-grid{grid-template-columns:1fr 1fr;}}
+
+.job-card{background:white;border-radius:var(--r-md);border:1.5px solid var(--gray-100);overflow:hidden;box-shadow:var(--sh-sm);transition:box-shadow 0.2s,transform 0.2s;}
+.job-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);}
+.job-card-head{padding:22px 22px 16px;display:flex;gap:14px;align-items:flex-start;}
+.job-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.job-title{font-size:20px;font-weight:900;margin-bottom:4px;}
+.job-sub{font-size:15px;color:var(--gray-500);}
+.job-body{padding:0 22px 22px;}
+
+.info-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.badge{display:inline-flex;align-items:center;padding:6px 14px;border-radius:100px;font-size:15px;font-weight:700;}
+.badge-teal{background:var(--teal-50);color:var(--teal-700);}
+.badge-amber{background:var(--amber-50);color:var(--amber-500);}
+.badge-blue{background:var(--blue-50);color:var(--blue-800);}
+.badge-coral{background:var(--coral-50);color:var(--coral-500);}
+.badge-green{background:var(--green-50);color:var(--green-800);}
+.badge-purple{background:var(--purple-50);color:var(--purple-500);}
+
+.detail-box{background:var(--gray-50);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:16px;border-bottom:1px solid var(--gray-100);}
+.detail-row:last-child{border-bottom:none;}
+.dl{color:var(--gray-500);font-weight:500;}
+.dv{font-weight:700;color:var(--gray-900);text-align:right;}
+
+.apply-btn{display:block;width:100%;padding:16px;border-radius:10px;font-size:17px;font-weight:700;text-align:center;text-decoration:none;background:var(--teal-700);color:white;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:background 0.2s;}
+.apply-btn:hover{background:var(--teal-900);}
+
+/* ── SUBSIDY CARDS ── */
+.subsidy-grid{display:grid;gap:18px;}
+@media(min-width:640px){.subsidy-grid{grid-template-columns:1fr 1fr;}}
+
+.sub-card{background:white;border-radius:var(--r-md);border:1.5px solid var(--gray-100);box-shadow:var(--sh-sm);overflow:hidden;transition:box-shadow 0.2s,transform 0.2s;}
+.sub-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);}
+.sub-card-top{padding:22px 22px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.sub-name{font-size:20px;font-weight:900;margin-bottom:4px;}
+.sub-desc{font-size:15px;color:var(--gray-500);}
+.sub-amt-num{font-size:22px;font-weight:900;line-height:1.1;text-align:right;}
+.sub-amt-unit{font-size:13px;color:var(--gray-500);text-align:right;}
+.sub-body{padding:0 22px 22px;}
+.elig-list{list-style:none;margin-bottom:16px;}
+.elig-list li{font-size:16px;color:var(--gray-700);padding:5px 0 5px 24px;position:relative;border-bottom:1px solid var(--gray-50);}
+.elig-list li:last-child{border-bottom:none;}
+.elig-list li::before{content:'✓';position:absolute;left:0;color:var(--teal-500);font-weight:900;}
+
+/* ── GUIDE ── */
+.guide-steps{display:grid;gap:14px;counter-reset:step;margin-bottom:36px;}
+@media(min-width:640px){.guide-steps{grid-template-columns:1fr 1fr;}}
+.guide-step{background:white;border-radius:var(--r-md);border:1.5px solid var(--gray-100);padding:22px 22px 22px 76px;position:relative;box-shadow:var(--sh-sm);}
+.guide-step::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:22px;width:40px;height:40px;background:var(--teal-700);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;}
+.guide-step h3{font-size:18px;font-weight:700;margin-bottom:6px;}
+.guide-step p{font-size:15px;color:var(--gray-500);}
+
+/* ── PHONE CARDS ── */
+.phone-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:24px;}
+.phone-card{background:var(--teal-900);border-radius:var(--r-md);padding:24px 16px;color:white;text-align:center;}
+.phone-card-name{font-size:15px;color:rgba(255,255,255,0.65);margin-bottom:8px;}
+.phone-card-num{font-size:32px;font-weight:900;color:var(--teal-100);display:block;text-decoration:none;margin-bottom:4px;}
+.phone-card-desc{font-size:14px;color:rgba(255,255,255,0.5);}
+
+/* ── LINKS ── */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+.link-card{background:white;border:1.5px solid var(--gray-100);border-radius:var(--r-md);padding:24px 16px;text-decoration:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:var(--sh-sm);transition:all 0.2s;}
+.link-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);}
+.link-icon{font-size:36px;}
+.link-name{font-size:16px;font-weight:700;color:var(--gray-900);}
+.link-url{font-size:13px;color:var(--teal-700);}
+
+/* ── FOOTER ── */
+footer{background:var(--gray-900);color:rgba(255,255,255,0.4);font-size:15px;text-align:center;padding:28px 16px;line-height:2;}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING PAGE ══ -->
+<div id="landing">
+  <span class="land-emoji">👴👵</span>
+  <h1 class="land-h1">어르신을 위한<br><em>일자리 · 지원금</em></h1>
+  <p class="land-sub">2026년 정부 혜택을<br>지역별로 한눈에 확인하세요</p>
+
+  <div class="region-box">
+    <h2>🏙️ 지역을 선택해 주세요</h2>
+    <p>거주하시는 시·도를 선택하시면 해당 지역 정보를 보여드립니다</p>
+    <select class="region-select" id="regionSelect" onchange="onRegionChange()">
+      <option value="">-- 시·도 선택 --</option>
+      <option value="서울">서울특별시</option>
+      <option value="부산">부산광역시</option>
+      <option value="대구">대구광역시</option>
+      <option value="인천">인천광역시</option>
+      <option value="광주">광주광역시</option>
+      <option value="대전">대전광역시</option>
+      <option value="울산">울산광역시</option>
+      <option value="세종">세종특별자치시</option>
+      <option value="경기">경기도</option>
+      <option value="강원">강원특별자치도</option>
+      <option value="충북">충청북도</option>
+      <option value="충남">충청남도</option>
+      <option value="전북">전북특별자치도</option>
+      <option value="전남">전라남도</option>
+      <option value="경북">경상북도</option>
+      <option value="경남">경상남도</option>
+      <option value="제주">제주특별자치도</option>
+    </select>
+    <button class="region-btn" id="startBtn" onclick="startApp()" disabled>
+      확인하러 가기 →
+    </button>
+  </div>
+
+  <p class="land-hotline">전화 상담 &nbsp;📞&nbsp; <strong>1544-3388</strong> (노인일자리 대표전화)</p>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+
+  <div class="topbar">
+    <div class="topbar-region">
+      <span>지역</span>
+      <strong id="topbarRegion"></strong>
+    </div>
+    <button class="topbar-change" onclick="changeRegion()">지역 변경</button>
+  </div>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showTab('jobs',this)">💼 일자리</button>
+      <button class="nav-tab" onclick="showTab('subsidy',this)">💰 지원금</button>
+      <button class="nav-tab" onclick="showTab('guide',this)">📋 신청 방법</button>
+      <button class="nav-tab" onclick="showTab('links',this)">🔗 바로가기</button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- 일자리 -->
+    <section id="jobs" class="section active">
+      <div class="sec-hd">
+        <h2>💼 2026년 정부 노인 일자리</h2>
+        <p id="jobRegionLabel">지역 일자리 정보를 불러왔습니다 · 역대 최대 115만 2천 개</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">⚠️</span>
+        <div>2026년 모집은 <strong>매년 11~12월</strong>에 시작됩니다. 현재는 대기자 등록 및 문의가 가능합니다.<br>
+        <strong id="regionContact"></strong></div>
+      </div>
+
+      <div class="job-grid">
+
+        <div class="job-card">
+          <div class="job-card-head">
+            <div class="job-icon" style="background:#E1F5EE">🏘️</div>
+            <div>
+              <div class="job-title">공익활동형</div>
+              <div class="job-sub">노노케어 · 안전지킴이 · 공공시설 봉사</div>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="info-row">
+              <span class="badge badge-teal">65세 이상</span>
+              <span class="badge badge-amber">기초연금 수급자</span>
+            </div>
+            <div class="detail-box">
+              <div class="detail-row"><span class="dl">월 활동비</span><span class="dv" style="color:var(--teal-700);font-size:20px;">29만 원</span></div>
+              <div class="detail-row"><span class="dl">하루 근무</span><span class="dv">3시간</span></div>
+              <div class="detail-row"><span class="dl">월 근무</span><span class="dv">30시간</span></div>
+              <div class="detail-row"><span class="dl">신청 자격</span><span class="dv">기초연금 수급 65세 이상</span></div>
+            </div>
+            <a href="https://www.seniorro.or.kr" target="_blank" class="apply-btn">온라인 신청 → 노인일자리 여기</a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-head">
+            <div class="job-icon" style="background:#E6F1FB">🏥</div>
+            <div>
+              <div class="job-title">사회서비스형</div>
+              <div class="job-sub">어린이집 보조 · 경륜전수 · 사회 서비스</div>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="info-row">
+              <span class="badge badge-blue">60세 이상</span>
+              <span class="badge badge-green">누구나 신청</span>
+            </div>
+            <div class="detail-box">
+              <div class="detail-row"><span class="dl">월 활동비</span><span class="dv" style="color:var(--blue-800);font-size:20px;">최대 76만 원</span></div>
+              <div class="detail-row"><span class="dl">근무 형태</span><span class="dv">주 3~5일</span></div>
+              <div class="detail-row"><span class="dl">신청 자격</span><span class="dv">만 60세 이상</span></div>
+              <div class="detail-row"><span class="dl">선발 기준</span><span class="dv">소득·경력·건강 점수순</span></div>
+            </div>
+            <a href="https://www.seniorro.or.kr" target="_blank" class="apply-btn">온라인 신청 → 노인일자리 여기</a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-head">
+            <div class="job-icon" style="background:#FAEEDA">🛒</div>
+            <div>
+              <div class="job-title">시장형 사업단</div>
+              <div class="job-sub">식품 제조·판매 · 공산품 · 공동작업장</div>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="info-row">
+              <span class="badge badge-amber">60세 이상</span>
+              <span class="badge badge-coral">수익 기반 급여</span>
+            </div>
+            <div class="detail-box">
+              <div class="detail-row"><span class="dl">급여</span><span class="dv" style="color:var(--amber-500);">사업 수익에 따라</span></div>
+              <div class="detail-row"><span class="dl">운영 방식</span><span class="dv">어르신 공동 참여</span></div>
+              <div class="detail-row"><span class="dl">신청 자격</span><span class="dv">만 60세 이상</span></div>
+            </div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">복지로에서 신청하기</a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-head">
+            <div class="job-icon" style="background:#EEEDFE">🎓</div>
+            <div>
+              <div class="job-title">노인역량활용사업</div>
+              <div class="job-sub">전문 경험·경력 활용형 일자리</div>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="info-row">
+              <span class="badge badge-purple">60세 이상</span>
+              <span class="badge badge-blue">전문 경력자</span>
+            </div>
+            <div class="detail-box">
+              <div class="detail-row"><span class="dl">대상</span><span class="dv">전문직 경력 보유자</span></div>
+              <div class="detail-row"><span class="dl">유형 예시</span><span class="dv">교육·법률·의료·컨설팅</span></div>
+              <div class="detail-row"><span class="dl">신청 방법</span><span class="dv">시니어클럽·노인복지관</span></div>
+            </div>
+            <a href="https://www.kordi.or.kr" target="_blank" class="apply-btn">한국노인인력개발원 방문</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 지원금 -->
+    <section id="subsidy" class="section">
+      <div class="sec-hd">
+        <h2>💰 2026년 노인 지원금·급여</h2>
+        <p>자격 확인 후 복지로 또는 주민센터에서 신청하세요</p>
+      </div>
+      <div class="subsidy-grid">
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">🏦 기초연금</div><div class="sub-desc">만 65세 이상 저소득 어르신</div></div>
+            <div><div class="sub-amt-num" style="color:var(--teal-700)">월 34만 9천 원</div><div class="sub-amt-unit">최대 지급액</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>만 65세 이상</li>
+              <li>소득 하위 70% (단독 214만 원 이하)</li>
+              <li>직역연금 수급자 제외</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-teal">매월 25일 지급</span></div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">복지로에서 신청</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">🍚 생계급여</div><div class="sub-desc">국민기초생활수급자 생활비 지원</div></div>
+            <div><div class="sub-amt-num" style="color:var(--coral-500)">월 82만 원</div><div class="sub-amt-unit">1인 가구 기준</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>기준 중위소득 32% 이하 가구</li>
+              <li>재산·금융 자산 기준 충족</li>
+              <li>소득 차감 후 차액 지급</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-coral">소득 차감 후 지급</span></div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">복지로에서 신청</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">🏠 주거급여</div><div class="sub-desc">임차료·주택 수선 비용 지원</div></div>
+            <div><div class="sub-amt-num" style="color:var(--blue-800)">중위소득 48%</div><div class="sub-amt-unit">선정 기준</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>기준 중위소득 48% 이하 가구</li>
+              <li>부양의무자 기준 없음 (폐지)</li>
+              <li>임차 가구·자가 가구 모두 지원</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-blue">임차료 실비 지원</span><span class="badge badge-green">수선 지원</span></div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">복지로에서 신청</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">🩺 의료급여</div><div class="sub-desc">병원비 본인부담 최소화</div></div>
+            <div><div class="sub-amt-num" style="color:var(--purple-500)">중위소득 40%</div><div class="sub-amt-unit">선정 기준</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>기준 중위소득 40% 이하 가구</li>
+              <li>1종 본인부담 거의 없음</li>
+              <li>2종 외래 15% · 입원 10% 부담</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-purple">1·2종 구분 지급</span></div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">복지로에서 신청</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">🤝 노인맞춤돌봄</div><div class="sub-desc">독거·고령 어르신 생활 돌봄 서비스</div></div>
+            <div><div class="sub-amt-num" style="color:var(--green-500)">무료</div><div class="sub-amt-unit">서비스 제공</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>만 65세 이상</li>
+              <li>기초연금 수급자 또는 기초생활수급자</li>
+              <li>독거·조손·고령 부부 가구</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-green">안전 확인·생활 지원</span></div>
+            <a href="https://www.bokjiro.go.kr" target="_blank" class="apply-btn">읍·면·동 주민센터 신청</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-top">
+            <div><div class="sub-name">💊 장기요양급여</div><div class="sub-desc">요양원·재가 요양 서비스</div></div>
+            <div><div class="sub-amt-num" style="color:var(--amber-500)">등급별 차등</div><div class="sub-amt-unit">1~5등급·인지지원</div></div>
+          </div>
+          <div class="sub-body">
+            <ul class="elig-list">
+              <li>만 65세 이상 (또는 노인성 질환)</li>
+              <li>국민건강보험공단 등급판정 필요</li>
+              <li>시설·재가 중 선택 가능</li>
+            </ul>
+            <div class="info-row"><span class="badge badge-amber">시설·재가 선택</span></div>
+            <a href="https://longtermcare.or.kr" target="_blank" class="apply-btn">건강보험공단 1577-1000</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 신청 방법 -->
+    <section id="guide" class="section">
+      <div class="sec-hd">
+        <h2>📋 신청 방법 &amp; 절차</h2>
+        <p>처음 신청하시는 어르신도 걱정 마세요</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">💡</span>
+        <div style="font-size:18px;"><strong>가장 쉬운 방법:</strong> 신분증을 들고 가까운 <strong>동 행정복지센터(주민센터)</strong>를 방문하시면 담당자가 모든 절차를 도와드립니다.</div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:900;margin-bottom:18px;color:var(--teal-900)">📌 일자리 신청 절차</h3>
+      <div class="guide-steps">
+        <div class="guide-step"><h3>자격 확인</h3><p>나이·기초연금 수급 여부 등 내가 신청 가능한 유형을 확인합니다</p></div>
+        <div class="guide-step"><h3>신청서 제출</h3><p>행정복지센터 방문 또는 '노인일자리 여기' 온라인 신청</p></div>
+        <div class="guide-step"><h3>서류 제출</h3><p>신분증, 신청서, 통장 사본 (유형에 따라 추가 서류)</p></div>
+        <div class="guide-step"><h3>자격 심사</h3><p>소득·건강·경력 등 점수 기준으로 고득점자 순 선발</p></div>
+        <div class="guide-step"><h3>선발 통보</h3><p>합격 통보 후 협약서 작성 또는 근로계약 체결</p></div>
+        <div class="guide-step"><h3>교육 후 시작</h3><p>관련 교육 이수 후 활동 시작, 매월 활동비 지급</p></div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:900;margin-bottom:18px;color:var(--teal-900)">📌 지원금 신청 방법</h3>
+      <div class="guide-steps">
+        <div class="guide-step"><h3>온라인: 복지로</h3><p>bokjiro.go.kr 에서 로그인 후 원하는 급여 신청</p></div>
+        <div class="guide-step"><h3>방문: 주민센터</h3><p>신분증 지참 후 읍·면·동 행정복지센터 방문</p></div>
+        <div class="guide-step"><h3>전화 상담</h3><p>복지로 콜센터 129 또는 노인일자리 1544-3388</p></div>
+        <div class="guide-step"><h3>결과 통보</h3><p>심사 후 우편 또는 문자로 결과 안내, 급여 지급 개시</p></div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:900;margin-bottom:18px;color:var(--teal-900)">📞 전화로 바로 상담하기</h3>
+      <div class="phone-cards">
+        <div class="phone-card">
+          <div class="phone-card-name">노인일자리 상담</div>
+          <a class="phone-card-num" href="tel:1544-3388">1544-3388</a>
+          <div class="phone-card-desc">가까운 수행기관으로 연결</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-name">복지로 콜센터</div>
+          <a class="phone-card-num" href="tel:129">129</a>
+          <div class="phone-card-desc">각종 복지급여 종합 상담</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-name">건강보험공단</div>
+          <a class="phone-card-num" href="tel:1577-1000">1577-1000</a>
+          <div class="phone-card-desc">장기요양등급 신청·문의</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-card-name">보건복지 콜센터</div>
+          <a class="phone-card-num" href="tel:129">129</a>
+          <div class="phone-card-desc">노인복지 전반 문의</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 바로가기 -->
+    <section id="links" class="section">
+      <div class="sec-hd">
+        <h2>🔗 공식 사이트 바로가기</h2>
+        <p>아래를 누르면 해당 사이트로 이동합니다</p>
+      </div>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.seniorro.or.kr" target="_blank"><div class="link-icon">👴</div><div class="link-name">노인일자리 여기</div><div class="link-url">seniorro.or.kr</div></a>
+        <a class="link-card" href="https://www.bokjiro.go.kr" target="_blank"><div class="link-icon">🏛️</div><div class="link-name">복지로</div><div class="link-url">bokjiro.go.kr</div></a>
+        <a class="link-card" href="https://www.gov.kr" target="_blank"><div class="link-icon">📋</div><div class="link-name">정부24</div><div class="link-url">gov.kr</div></a>
+        <a class="link-card" href="https://www.kordi.or.kr" target="_blank"><div class="link-icon">🎓</div><div class="link-name">한국노인인력개발원</div><div class="link-url">kordi.or.kr</div></a>
+        <a class="link-card" href="https://www.nhis.or.kr" target="_blank"><div class="link-icon">🏥</div><div class="link-name">국민건강보험공단</div><div class="link-url">nhis.or.kr</div></a>
+        <a class="link-card" href="https://www.mohw.go.kr" target="_blank"><div class="link-icon">🩺</div><div class="link-name">보건복지부</div><div class="link-url">mohw.go.kr</div></a>
+        <a class="link-card" href="https://longtermcare.or.kr" target="_blank"><div class="link-icon">💊</div><div class="link-name">노인장기요양보험</div><div class="link-url">longtermcare.or.kr</div></a>
+        <a class="link-card" href="https://www.easylaw.go.kr" target="_blank"><div class="link-icon">⚖️</div><div class="link-name">찾기쉬운 생활법령</div><div class="link-url">easylaw.go.kr</div></a>
+      </div>
+
+      <div style="margin-top:28px;background:white;border-radius:var(--r-md);border:1.5px solid var(--gray-100);padding:24px;box-shadow:var(--sh-sm);">
+        <h3 style="font-size:20px;font-weight:900;margin-bottom:14px;">🏢 직접 방문 신청 장소</h3>
+        <p style="font-size:17px;color:var(--gray-700);line-height:2;">
+          신분증을 지참하고 아래 중 한 곳을 방문하시면 됩니다.<br>
+          <strong>① 읍·면·동 행정복지센터 (주민센터)</strong> — 가장 가까운 곳<br>
+          <strong>② 시니어클럽</strong> — 일자리 전문 상담<br>
+          <strong>③ 노인복지관</strong> — 종합 복지 상담<br>
+          <strong>④ 대한노인회 취업지원센터</strong><br>
+          <strong>⑤ 종합사회복지관</strong>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>보건복지부·한국노인인력개발원 공식 자료 기반 (2026년 기준)</p>
+    <p>지역별·유형별 세부 내용은 다를 수 있으니 신청 전 수행기관에서 반드시 확인하세요</p>
+    <p style="margin-top:8px">📞 노인일자리 1544-3388 &nbsp;|&nbsp; 복지로 129</p>
+  </footer>
+
+</div><!-- /app -->
+
+<script>
+const regionContacts = {
+  서울:'가까운 동 행정복지센터 또는 서울시 노인일자리지원센터 (02-2의 2135)에 문의하세요.',
+  부산:'부산시 노인복지과 또는 가까운 동 행정복지센터에 문의하세요.',
+  대구:'대구시 노인복지과 또는 시니어클럽에 문의하세요.',
+  인천:'인천시 노인복지과 또는 가까운 동 행정복지센터에 문의하세요.',
+  광주:'광주시 노인복지과 또는 가까운 동 행정복지센터에 문의하세요.',
+  대전:'대전시 노인복지과 또는 시니어클럽에 문의하세요.',
+  울산:'울산시 노인복지과 또는 가까운 동 행정복지센터에 문의하세요.',
+  세종:'세종시 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  경기:'경기도 노인일자리지원센터 또는 가까운 시·군 행정복지센터에 문의하세요.',
+  강원:'강원도 노인복지과 또는 가까운 읍·면·동 행정복지센터에 문의하세요.',
+  충북:'충청북도 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  충남:'충청남도 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  전북:'전북 노인일자리지원센터 또는 가까운 행정복지센터에 문의하세요.',
+  전남:'전라남도 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  경북:'경상북도 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  경남:'경상남도 노인복지과 또는 가까운 행정복지센터에 문의하세요.',
+  제주:'제주도 노인복지과 또는 가까운 읍·면·동 행정복지센터에 문의하세요.',
+};
+
+const regionNames = {
+  서울:'서울특별시', 부산:'부산광역시', 대구:'대구광역시', 인천:'인천광역시',
+  광주:'광주광역시', 대전:'대전광역시', 울산:'울산광역시', 세종:'세종특별자치시',
+  경기:'경기도', 강원:'강원특별자치도', 충북:'충청북도', 충남:'충청남도',
+  전북:'전북특별자치도', 전남:'전라남도', 경북:'경상북도', 경남:'경상남도', 제주:'제주특별자치도',
+};
+
+function onRegionChange() {
+  const v = document.getElementById('regionSelect').value;
+  document.getElementById('startBtn').disabled = !v;
+}
+
+function startApp() {
+  const r = document.getElementById('regionSelect').value;
+  if (!r) return;
+  applyRegion(r);
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function applyRegion(r) {
+  document.getElementById('topbarRegion').textContent = regionNames[r] || r;
+  document.getElementById('jobRegionLabel').textContent = r + '지역 일자리 정보 · 역대 최대 115만 2천 개 제공';
+  document.getElementById('regionContact').textContent = regionContacts[r] || '가까운 행정복지센터에 문의하세요.';
+}
+
+function changeRegion() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
